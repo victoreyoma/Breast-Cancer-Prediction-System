@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Breast Cancer Diagnosis System</h2>
+    <p class="disclaimer">Note: This tool is for educational purposes only.</p>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>Mean Radius</label>
+            <input type="number" step="0.01" name="radius" placeholder="e.g. 14.0" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Mean Texture</label>
+            <input type="number" step="0.01" name="texture" placeholder="e.g. 19.0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Mean Perimeter</label>
+            <input type="number" step="0.01" name="perimeter" placeholder="e.g. 90.0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Mean Area</label>
+            <input type="number" step="0.1" name="area" placeholder="e.g. 600.0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Mean Smoothness</label>
+            <input type="number" step="0.0001" name="smoothness" placeholder="e.g. 0.09" required>
+        </div>
+
+        <button type="submit">Analyze Tumor</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result {{ result_class }}">
+        Result: {{ prediction }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
